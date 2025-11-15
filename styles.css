@@ -1,0 +1,124 @@
+/* Paleta e base */
+:root {
+  --bg: #0b0f14;
+  --bg-elev: #121824;
+  --text: #ffffff;
+  --muted: #a9b0c2;
+  --blue: #3b82f6;
+  --blue-2: #0ea5ff;
+  --accent: #1f6feb;
+}
+
+* { box-sizing: border-box }
+html, body { height: 100% }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Fundo decorativo */
+.bg-pattern {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(1200px 400px at 10% -10%, rgba(14,165,255,0.18), transparent 60%),
+    radial-gradient(800px 300px at 90% 10%, rgba(59,130,246,0.15), transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0) 60%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 60px);
+}
+
+/* Layout utilitários */
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+.section { padding: 72px 0 }
+.section.alt { background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); }
+.center { text-align: center }
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0; backdrop-filter: saturate(1.1) blur(8px);
+  background: rgba(18,24,36,0.7);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  z-index: 20;
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text) }
+.brand-logo { width: 40px; height: 40px; object-fit: contain }
+.brand-name { font-weight: 700; letter-spacing: 0.4px }
+.nav { display: flex; gap: 18px }
+.nav a { color: var(--muted); text-decoration: none; font-weight: 600 }
+.nav a:hover { color: var(--text) }
+
+/* Hero */
+.hero { padding: 64px 0 24px }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: center }
+.hero-copy h1 { font-size: clamp(28px, 6vw, 48px); line-height: 1.1; margin: 0 0 16px }
+.hero-copy p { color: var(--muted); margin: 0 0 22px; font-size: clamp(16px, 2.6vw, 18px) }
+.text-gradient { background: linear-gradient(90deg, var(--blue), var(--blue-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 14px }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 12px 16px; font-weight: 700; text-decoration: none; cursor: pointer; overflow: hidden; transition: transform .15s ease, box-shadow .2s ease }
+.btn:active { transform: translateY(1px) }
+.btn-primary { color: #001a33; background: linear-gradient(180deg, #8cd6ff, #3b82f6); box-shadow: 0 10px 20px rgba(14,165,255,0.25) }
+.btn-secondary { color: var(--text); background: linear-gradient(180deg, #1a2436, #24344f); border: 1px solid rgba(255,255,255,0.12) }
+.btn-outline { color: var(--text); background: transparent; border: 1px solid rgba(59,130,246,0.5) }
+.btn:hover { box-shadow: 0 14px 26px rgba(14,165,255,0.22) }
+
+.badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px }
+.badges span { font-size: 12px; color: var(--muted); border: 1px solid rgba(255,255,255,0.12); padding: 6px 10px; border-radius: 999px }
+
+/* Logo com órbita */
+.hero-art { display: flex; justify-content: center }
+.logo-orbit { position: relative; width: 320px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(120px circle at 50% 40%, rgba(14,165,255,0.15), transparent 65%) }
+.hero-logo { width: 52%; filter: drop-shadow(0 8px 30px rgba(14,165,255,0.28)) }
+.glow { position: absolute; inset: -2px; border-radius: 50%; box-shadow: 0 0 60px rgba(14,165,255,0.35) inset; }
+.ring { position: absolute; border: 1px dashed rgba(59,130,246,0.55); border-radius: 50%; animation: spin 24s linear infinite }
+.ring-1 { inset: 12px }
+.ring-2 { inset: 40px; animation-duration: 18s; opacity: 0.8 }
+@keyframes spin { to { transform: rotate(360deg) } }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px }
+.card { position: relative; background: var(--bg-elev); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 18px; transition: transform .2s ease, box-shadow .25s ease }
+.card:hover { box-shadow: 0 14px 32px rgba(14,165,255,0.16) }
+.card-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--blue-2); background: linear-gradient(180deg, rgba(14,165,255,0.12), rgba(14,165,255,0.04)); border: 1px solid rgba(14,165,255,0.35); margin-bottom: 8px }
+.card h3 { margin: 0 0 6px; font-size: 18px }
+.card p { margin: 0; color: var(--muted) }
+
+.section h2 { font-size: clamp(22px, 4.6vw, 32px); margin: 0 0 8px }
+.section-subtitle { color: var(--muted); margin: 0 0 18px }
+
+/* Footer */
+.footer { border-top: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02) }
+.footer-inner { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 18px 0 }
+.footer-brand { display: flex; align-items: center; gap: 10px; color: var(--muted) }
+.footer-logo { width: 28px; height: 28px; object-fit: contain }
+.footer-links { display: flex; gap: 12px }
+.footer-links a { color: var(--muted); text-decoration: none; font-weight: 600 }
+.footer-links a:hover { color: var(--text) }
+.copy { color: var(--muted); margin: 0 }
+
+/* Reveal on scroll */
+[data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease }
+[data-reveal].visible { opacity: 1; transform: translateY(0) }
+
+/* Ripple */
+.btn .ripple { position: absolute; width: 12px; height: 12px; background: radial-gradient(circle, rgba(255,255,255,0.6), rgba(255,255,255,0.05)); border-radius: 50%; transform: translate(-50%, -50%) scale(0); animation: ripple .6s ease-out forwards; pointer-events: none }
+@keyframes ripple { to { transform: translate(-50%, -50%) scale(18); opacity: 0 } }
+
+/* Responsivo */
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: repeat(2, 1fr) }
+}
+@media (max-width: 560px) {
+  .cards { grid-template-columns: 1fr }
+  .cta { flex-direction: column }
+}
